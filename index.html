@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Jafo Autos sample concept by VELOX STUDIO</title>
+<meta name="claude:search" content="Unofficial sample website concept for a car dealer, made by VELOX STUDIO. Visitors browse cars with prices, filter by brand and enquire on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0f2;--card:#fff;--ink:#1d2530;--mute:#566170;--deck:#2b3440;--on:#fff;--copper:#b85c1e;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141a22;--card:#1f2733;--ink:#eef1f5;--mute:#a5b0bf;--deck:#0d1218;--copper:#e88a45}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141a22;--card:#1f2733;--ink:#eef1f5;--mute:#a5b0bf;--deck:#0d1218;--copper:#e88a45}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,h3,.price{font-family:'Barlow Condensed',Impact,sans-serif;font-style:italic;line-height:1}
+.wrap{max-width:960px;margin:auto;padding:0 20px}
+.note{background:#ffd84d;color:#201a00;font-size:13px;text-align:center;padding:6px 12px}
+header{background:var(--deck);color:var(--on);padding:22px 0 56px}
+.logo{font:800 italic 24px 'Barlow Condensed',sans-serif;border-bottom:3px solid var(--copper);display:inline-block}
+h1{font-size:clamp(48px,13vw,96px);margin:40px 0 14px}
+header p{max-width:34em;margin-bottom:26px;color:#d5dbe3}
+.btn{display:inline-block;background:var(--copper);color:#fff;border:0;border-radius:6px;padding:14px 24px;font:600 17px Barlow,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+h2{font-size:40px;margin:44px 0 16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{border:2px solid var(--ink);background:none;color:var(--ink);border-radius:30px;padding:8px 18px;font:600 15px Barlow,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.car{background:var(--card);border-radius:10px;overflow:hidden}
+.car[hidden]{display:none}
+.photo{height:170px;background:linear-gradient(160deg,#465365,#252d38);position:relative;display:grid;place-items:center;color:#c3ccd8;font-size:14px}
+.price{position:absolute;left:12px;bottom:12px;background:#fff;color:#111;font-size:32px;padding:4px 12px;rotate:-3deg}
+.info{padding:16px}
+h3{font-size:28px;margin-bottom:2px}
+.info p{color:var(--mute);margin-bottom:14px}
+ul{padding-left:20px}
+footer{background:var(--deck);color:var(--on);padding:36px 0;margin-top:56px}
+footer h2{margin-top:0}
+#glow{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px;border:2px solid var(--copper);border-radius:50%;pointer-events:none;opacity:0;transition:transform .12s ease-out,opacity .3s;z-index:9}
+:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#glow{display:none}}
+.car{transition:transform .2s,box-shadow .2s;box-shadow:0 8px 22px #0002;animation:up .6s both}
+@keyframes up{from{opacity:0;translate:0 24px}}
+.btn{box-shadow:0 8px 20px #b85c1e66;transition:transform .25s cubic-bezier(.2,2,.4,1)}
+header{background:radial-gradient(circle at 85% 10%,#b85c1e88,transparent 55%),var(--deck)}
+h1{max-width:8em}
+.reviews{overflow:hidden;margin:8px 0}.track{display:flex;width:max-content;animation:roll 24s linear infinite}
+.reviews:active .track,.reviews:hover .track{animation-play-state:paused}
+.rev{width:270px;margin-right:16px;background:var(--card);border-left:4px solid var(--copper);border-radius:8px;padding:16px}
+@keyframes roll{to{transform:translateX(-50%)}}
+.dot{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--copper);pointer-events:none;z-index:9;animation:fade .6s forwards}
+@keyframes fade{to{opacity:0;scale:.2}}
+.float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.reviews{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="note">Sample concept by VELOX STUDIO. Not the official El Jafo Autos website.</div>
+<header><div class="wrap">
+<div class="logo">EL JAFO AUTOS</div>
+<h1>Your next ride is on the lot.</h1>
+<p>Buy, sell or swap cars, trucks and motorbikes. Foreign used, Nigerian used and brand new.</p>
+<a class="btn mag" href="#cars">See available cars</a>
+</div></header>
+<main class="wrap">
+<h2>Cars and prices</h2>
+<div class="filters">
+<button aria-pressed="true" data-f="all">All</button>
+<button aria-pressed="false" data-f="Mercedes-Benz">Mercedes-Benz</button>
+<button aria-pressed="false" data-f="Lexus">Lexus</button>
+</div>
+<div class="grid" id="grid"></div>
+<h2>What buyers say</h2>
+<p>Placeholder reviews. Real customer reviews will replace these.</p>
+<div class="reviews"><div class="track" id="track"></div></div>
+<h2>Swap or sell your car</h2>
+<ul><li>Send photos, year and mileage on WhatsApp.</li><li>Bring the car for inspection.</li><li>Agree on a price or swap top-up.</li></ul>
+<p style="margin-top:18px"><a class="btn mag" target="_blank" rel="noopener" href="https://wa.me/2347068436086?text=Hello%2C%20I%20want%20to%20swap%20or%20sell%20my%20car">Start a swap</a></p>
+</main>
+<footer><div class="wrap">
+<h2>Talk to us</h2>
+<p style="margin-bottom:18px">Call 0706 843 6086</p>
+<a class="btn mag" target="_blank" rel="noopener" href="https://wa.me/2347068436086">Chat on WhatsApp</a>
+</div></footer>
+<a class="btn mag float" target="_blank" rel="noopener" href="https://wa.me/2347068436086">WhatsApp</a>
+<div id="glow"></div>
+<script>
+const cars=[['Mercedes-Benz','GLE 350','2018','Foreign used','27M'],['Lexus','RX 350 F Sport','2019','Foreign used','37M'],['Lexus','ES 350','2013','Foreign used','16M'],['Mercedes-Benz','GLA 250','2016','Ask about condition','16M']];
+document.getElementById('grid').innerHTML=cars.map(([b,m,y,c,p])=>`<article class="car" data-b="${b}"><div class="photo">Car photo goes here<span class="price">₦${p}</span></div><div class="info"><h3>${b} ${m}</h3><p>${y}, ${c}</p><a class="btn mag" target="_blank" rel="noopener" href="https://wa.me/2347068436086?text=${encodeURIComponent(`Hello, is the ${y} ${b} ${m} still available?`)}">Ask about this car</a></div></article>`).join('');
+document.querySelectorAll('[data-f]').forEach(f=>f.onclick=()=>{
+document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===f));
+document.querySelectorAll('.car').forEach(c=>c.hidden=f.dataset.f!=='all'&&c.dataset.b!==f.dataset.f)});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,glow=document.getElementById('glow');
+const r=['Buyer review about car condition goes here.','Buyer review about a swap goes here.','Buyer review about delivery goes here.'].map(t=>`<div class="rev"><p>★★★★★</p><p>${t}</p><p>Sample review</p></div>`).join('');
+document.getElementById('track').innerHTML=r+r;
+let last=0;
+function move(x,y){if(still)return;
+glow.style.opacity=1;glow.style.transform=`translate(${x}px,${y}px)`;
+if(Date.now()-last>35){last=Date.now();const d=document.createElement('i');d.className='dot';d.style.left=x+'px';d.style.top=y+'px';document.body.append(d);setTimeout(()=>d.remove(),600)}
+document.querySelectorAll('.mag').forEach(m=>{const k=m.getBoundingClientRect(),dx=x-k.left-k.width/2,dy=y-k.top-k.height/2;
+m.style.transform=Math.abs(dx)<k.width/2+50&&Math.abs(dy)<k.height/2+50?`translate(${dx*.25}px,${dy*.35}px) scale(1.06)`:''});
+document.querySelectorAll('.car').forEach(c=>{const k=c.getBoundingClientRect(),px=(x-k.left)/k.width-.5,py=(y-k.top)/k.height-.5;
+c.style.transform=Math.abs(px)<.5&&Math.abs(py)<.5?`perspective(700px) rotateX(${-py*10}deg) rotateY(${px*10}deg)`:''})}
+const end=()=>{glow.style.opacity=0;document.querySelectorAll('.mag,.car').forEach(e=>e.style.transform='')};
+addEventListener('mousemove',e=>move(e.clientX,e.clientY));
+['touchstart','touchmove'].forEach(n=>addEventListener(n,e=>move(e.touches[0].clientX,e.touches[0].clientY),{passive:true}));
+['touchend','touchcancel'].forEach(n=>addEventListener(n,()=>setTimeout(end,200)));
+document.documentElement.addEventListener('mouseleave',end);
+document.querySelectorAll('.car').forEach(c=>c.addEventListener('animationend',()=>c.style.animation='none'));
+</script>
+</body>
+</html>
